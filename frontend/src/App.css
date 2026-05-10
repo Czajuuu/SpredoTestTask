@@ -1,0 +1,165 @@
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "IBM Plex Mono", "Fira Code", monospace;
+  background: #0d0f14;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.header { margin-bottom: 2rem; }
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #f8fafc;
+}
+
+.subtitle {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+/* ── Controls ─────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.55rem 0.85rem;
+  background: #1e2433;
+  border: 1px solid #2d3748;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus { border-color: #4f8ef7; }
+.input::placeholder { color: #475569; }
+
+.sort-buttons { display: flex; gap: 0.5rem; align-items: center; }
+
+.sort-label { font-size: 0.75rem; color: #64748b; white-space: nowrap; }
+
+.btn {
+  padding: 0.5rem 0.9rem;
+  background: #1e2433;
+  border: 1px solid #2d3748;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn:hover { border-color: #4f8ef7; color: #e2e8f0; }
+.btn-active { border-color: #4f8ef7; color: #4f8ef7; background: #1a2540; }
+
+/* ── Count ────────────────────────────────────────────────── */
+.count {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-bottom: 0.75rem;
+}
+
+/* ── State boxes ──────────────────────────────────────────── */
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.state-box.error { color: #f87171; }
+.hint { font-size: 0.75rem; color: #475569; }
+
+/* ── Spinner ──────────────────────────────────────────────── */
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid #2d3748;
+  border-top-color: #4f8ef7;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Table ────────────────────────────────────────────────── */
+.table-wrapper { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+thead tr {
+  border-bottom: 1px solid #2d3748;
+}
+
+th {
+  padding: 0.65rem 0.75rem;
+  text-align: right;
+  color: #64748b;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+th:first-child, th:nth-child(2) { text-align: left; }
+
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: #94a3b8; }
+
+tbody tr {
+  border-bottom: 1px solid #161a24;
+  transition: background 0.1s;
+}
+tbody tr:hover { background: #161c2b; }
+
+td {
+  padding: 0.65rem 0.75rem;
+  text-align: right;
+  color: #cbd5e1;
+  vertical-align: middle;
+}
+td.num { color: #475569; width: 36px; text-align: left; }
+
+/* ── Coin cell ────────────────────────────────────────────── */
+.coin-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+}
+.coin-img { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
+.coin-name { display: block; color: #f1f5f9; font-weight: 500; }
+.coin-symbol { display: block; color: #475569; font-size: 0.72rem; }
+
+/* ── Price change colours ─────────────────────────────────── */
+.positive { color: #4ade80; }
+.negative { color: #f87171; }
